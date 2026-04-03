@@ -5,6 +5,9 @@ on:
     tags:
       - "v*"
 
+permissions:
+  contents: write
+
 jobs:
   build-windows:
     runs-on: windows-latest
@@ -27,26 +30,23 @@ jobs:
         run: go install github.com/wailsapp/wails/v2/cmd/wails@latest
 
       - name: Install frontend deps
-        run: |
-          cd frontend
-          npm install
+        working-directory: frontend
+        run: npm install
 
-      - name: Build frontend
+      - name: Build app
         run: |
-          cd frontend
-          npm run build
-
-      - name: Build Windows EXE
-        run: |
+          $env:Path += ";$(go env GOPATH)\bin"
           wails build -platform windows/amd64 -clean
 
       - name: Rename EXE
+        shell: pwsh
         run: |
-          mv build/bin/*.exe app.exe
+          $exe = Get-ChildItem build/bin/*.exe | Select-Object -First 1
+          Copy-Item $exe.FullName "MyApp-${{ github.ref_name }}.exe"
 
-      - name: Upload Release
+      - name: Create Release and Upload EXE
         uses: softprops/action-gh-release@v2
         with:
-          files: app.exe
+          files: MyApp-${{ github.ref_name }}.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
