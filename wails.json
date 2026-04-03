@@ -1,0 +1,11 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "nebula-buds",
+  "outputfilename": "NebulaBuds",
+  "frontend:install": "npm install",
+  "frontend:build": "npm run build",
+  "author": {
+    "name": "John Nirmal",
+    "email": "john@localhost"
+  }
+}

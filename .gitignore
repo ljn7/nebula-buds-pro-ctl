@@ -1,0 +1,69 @@
+# ----------------------------
+# Go
+# ----------------------------
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+/vendor/
+bin/
+dist/
+
+# Go build cache
+*.log
+*.tmp
+
+# ----------------------------
+# Wails
+# ----------------------------
+wailsjs/runtime/*
+wailsjs/go/*
+build/bin/
+build/windows/
+
+# Wails generated assets
+frontend/dist/
+
+# ----------------------------
+# Node / JS / TS
+# ----------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Vite / build artifacts
+.vite/
+.vite-temp/
+dist/
+
+# ----------------------------
+# Environment / config
+# ----------------------------
+.env
+.env.*
+!.env.example
+
+# ----------------------------
+# IDE / OS
+# ----------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ----------------------------
+# Logs
+# ----------------------------
+logs/
+*.log
+
+# ----------------------------
+# Misc
+# ----------------------------
+coverage/
+.cache/
