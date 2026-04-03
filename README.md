@@ -92,6 +92,7 @@ This project was built from scratch by reverse engineering the actual communicat
 - I wanted to control my OnePlus Buds Pro 3 from desktop  
 - I pulled Android Bluetooth logs using `adb bugreport`  
 - I found `.cfa` Bluetooth log files inside the bugreport  
+- I used my rooted mobile to pull .logs for more details
 - I tried converting `.cfa → .pcap` for Wireshark analysis  
 - I loaded captures into Wireshark and filtered using my earbuds MAC  
 - I observed A2DP and AVRCP traffic but no real control data  
